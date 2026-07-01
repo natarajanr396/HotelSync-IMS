@@ -1,0 +1,162 @@
+.reports-container {
+  padding: 30px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+.reports-container h1 {
+  margin-bottom: 25px;
+  color: #1f2937;
+}
+
+/* FILTER SECTION */
+
+.report-filters {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.report-filters label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.report-filters input,
+.report-filters select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+}
+
+/* GENERATE BUTTON */
+
+.generate-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  align-self: end;
+  font-weight: 600;
+}
+
+.generate-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ACTION BUTTONS */
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.excel-btn,
+.pdf-btn,
+.print-btn {
+  border: none;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.excel-btn {
+  background: #10b981;
+}
+
+.excel-btn:hover {
+  background: #059669;
+}
+
+.pdf-btn {
+  background: #ef4444;
+}
+
+.pdf-btn:hover {
+  background: #dc2626;
+}
+
+.print-btn {
+  background: #f59e0b;
+}
+
+.print-btn:hover {
+  background: #d97706;
+}
+
+/* REPORT TABLE */
+
+.report-table {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  text-align: center;
+}
+
+td {
+  padding: 12px;
+  text-align: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tr:hover {
+  background: #f9fafb;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .report-filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .report-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .reports-container {
+    padding: 15px;
+  }
+
+}

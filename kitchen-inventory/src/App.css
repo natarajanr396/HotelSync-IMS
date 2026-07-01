@@ -1,0 +1,255 @@
+/* =========================
+   GLOBAL
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  /* Prevent horizontal overflow if things shift slightly */
+  overflow-x: hidden; 
+}
+
+/* =========================
+   APP LAYOUT
+========================= */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+  width: 260px;
+  background: linear-gradient(
+    180deg,
+    #0f172a,
+    #1e293b
+  );
+
+  color: white;
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+}
+
+/* Logo */
+
+.logo {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: white;
+}
+
+/* User Card */
+
+.user-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 50%;
+
+  background: #6366f1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 22px;
+}
+
+.user-card h3 {
+  font-size: 16px;
+}
+
+.user-card p {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.online {
+  color: #22c55e;
+  font-size: 12px;
+}
+
+/* Menu Buttons */
+
+.menu {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: white;
+
+  padding: 12px 14px;
+  margin-bottom: 5px;
+
+  text-align: left;
+  border-radius: 10px;
+
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.menu:hover {
+  background: rgba(255,255,255,0.08);
+  transform: scale(1.03);
+}
+
+.menu:active {
+  transform: scale(0.97);
+  background: rgba(255,255,255,0.15);
+}
+
+.menu.active {
+  background: #4b5563; 
+}
+
+/* Logout Button */
+
+.logout-btn {
+  margin-top: auto;
+
+  border: none;
+  background: #ef4444;
+  color: white;
+
+  padding: 12px;
+  border-radius: 10px;
+
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+  transform: scale(1.03);
+}
+
+.logout-btn:active {
+  transform: scale(0.96);
+  background: #b91c1c;
+}
+
+/* =========================
+   MAIN CONTENT & GRID
+========================= */
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* Unified gap between sections */
+}
+
+/* Heading Sizes Optimized */
+.main-content h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.main-content h2 {
+  font-size: 22px;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+/* NEW: Layout Grid wrapper for your dashboard cards */
+/* Make sure your HTML wraps the cards in a container with class "dashboard-grid" */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards across layout */
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+/* REFACTORED: Rectangle Cards */
+.dashboard-card,
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 12px 15px; /* Decreased padding to reduce height */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  
+  /* Layout shifts to a cleaner rectangular look */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  
+  /* Controls card height strictly to pull the Quick Actions section up */
+  min-height: 85px; 
+}
+
+/* Typography clean up inside cards */
+.dashboard-card h3, 
+.card h3 {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.dashboard-card p, 
+.card p,
+.dashboard-card .value,
+.card .value {
+  font-size: 20px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2x2 grid on medium screens */
+  }
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr; /* Stacked layout on small screens */
+  }
+}

@@ -1,0 +1,22 @@
+# React
+kitchen-inventory/node_modules/
+kitchen-inventory/dist/
+kitchen-inventory/build/
+
+# Spring Boot
+hotel-backend/target/
+
+# Environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
